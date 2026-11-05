@@ -1,0 +1,302 @@
+/* Direction: the pale green enamel of power-station control panels, with each
+   chart mounted on it like a recorder. See docs/design-notes.md. */
+
+:root {
+  --enamel: #cfdad3;
+  --enamel-deep: #b7c6bd;
+  --surface: #f8faf7;
+  --ink: #17313a;
+  --ink-muted: #3f555d;
+  --hairline: #dde4de;
+  --font: Barlow, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Barlow Semi Condensed", Barlow, "Arial Narrow", Arial, sans-serif;
+  --gutter: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--enamel);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 14px 16px 16px;
+}
+
+/* Masthead */
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.project-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.credit {
+  color: var(--ink-muted);
+}
+
+.headline {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2.3vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.headline-detail {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Filters */
+.controls {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+
+.field {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.field-country {
+  flex-basis: 200px;
+}
+
+.field-short {
+  flex: 0 1 150px;
+}
+
+.field-years {
+  flex: 3 1 420px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field .Select-control,
+.field .dash-dropdown {
+  border-color: var(--enamel-deep);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.field .rc-slider-track {
+  background: var(--ink);
+}
+
+.field .rc-slider-rail {
+  background: var(--enamel-deep);
+}
+
+.field .rc-slider-handle,
+.field .rc-slider-handle:hover,
+.field .rc-slider-handle:active {
+  border-color: var(--ink);
+  background: var(--surface);
+  opacity: 1;
+}
+
+.field .rc-slider-mark-text {
+  color: var(--ink-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Source legend, shared by the charts that use source colours */
+.source-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 8px;
+}
+
+.source-legend label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.source-legend label:hover {
+  background: var(--enamel-deep);
+}
+
+/* The native checkbox stays in the page for keyboard and screen-reader use. */
+.source-legend input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.source-legend label:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.source-legend label:has(input:not(:checked)) {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.source-legend label:has(input:not(:checked)) .swatch {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--ink-muted);
+}
+
+.source-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+/* Board. Slots are named in views/base.py. */
+.board {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(290px, 330px) minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(270px, 1fr));
+  grid-auto-rows: 380px;
+  gap: var(--gutter);
+  margin-top: 10px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+  border-top: 3px solid var(--enamel-deep);
+}
+
+.slot-rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: 0;
+  min-height: 100%;
+}
+
+.slot-wide {
+  grid-column: 2 / -1;
+  grid-row: 1;
+}
+
+.slot-left {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.slot-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.slot-auto {
+  grid-column: 1 / -1;
+}
+
+.panel-title {
+  margin: 0;
+  padding: 8px 12px 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.panel-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.panel-body-scroll {
+  overflow-y: auto;
+  scrollbar-color: var(--enamel-deep) transparent;
+}
+
+.chart-fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* Below this width the board stacks and the page scrolls. */
+@media (max-width: 1000px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .slot-rail,
+  .slot-wide,
+  .slot-left,
+  .slot-right,
+  .slot-auto {
+    grid-column: 1;
+    grid-row: auto;
+    height: 400px;
+    min-height: 0;
+  }
+
+  .masthead-top {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .field .rc-slider-mark-text {
+    width: 34px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
