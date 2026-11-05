@@ -72,13 +72,3 @@ screen, add a slot in `dashboard/assets/style.css`.
 
 Add the control in `layout.py`, its value to `Filters` in `views/base.py`, and its input to `FILTER_INPUTS`
 and `_filters` in `callbacks.py`, in the same position.
-
-## Differences from the Project Plan
-
-| Plan | Now | Why |
-|---|---|---|
-| 2 × 2 grid | Tall ranking on the left, mix chart across the top, scatter and seasonal chart below | Over 80 countries cannot fit in a quarter of the screen, and the full list now works as the country navigator |
-| One year range | Year range for the selected country, plus a single comparison year | V2 and V3 must use the same single year, and V1 and V4 need a range |
-| Legend in each chart | One shared source legend above the charts | It hides a source in V1 and V4 together |
-| 9 sources | 8, with other renewables folded into bioenergy | It is under 1% of renewable generation, and 8 colours is the practical limit |
-| 88 areas | 88 countries plus 11 regional aggregates (99 areas) | Measured from the CSV. Update this figure in the report |
