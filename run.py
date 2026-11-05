@@ -1,7 +1,7 @@
 """Start the dashboard, then open http://127.0.0.1:8050
 
-    python run.py            for a clean view, as for a demo
-    python run.py --debug    reloads on code changes and shows Dash's error panel
+    uv run run.py            for a clean view, as for a demo
+    uv run run.py --debug    reloads on code changes and shows Dash's error panel
 """
 
 import argparse

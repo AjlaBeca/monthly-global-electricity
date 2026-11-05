@@ -6,38 +6,27 @@ to emissions, and how generation varies during the year. Data: [Ember Monthly El
 
 ## Run it
 
-Requires Python 3.11. Keep the virtual environment outside this folder: OneDrive would otherwise try to
-sync thousands of package files.
+Requires [uv](https://docs.astral.sh/uv/). From the project folder, in any terminal:
 
 ```bash
-python3 -m venv ~/.venvs/vds-electricity
+uv run run.py
 ```
 
-```bash
-source ~/.venvs/vds-electricity/bin/activate
-```
+Then open http://127.0.0.1:8050, and press Ctrl+C in the terminal to stop it. The first run installs
+Python 3.11 if needed, creates `.venv/` with the exact versions in `uv.lock`, and builds the processed
+data.
 
-```bash
-pip install -r requirements-dev.txt
-```
-
-```bash
-python -m dashboard.data.preprocess
-```
-
-```bash
-python run.py --debug
-```
-
-Then open http://127.0.0.1:8050. Run the data checks with `python -m pytest`.
+Add `--debug` to reload on code changes. Run the data checks with `uv run pytest`, and add a package with
+`uv add <package>`. If the project folder syncs through a cloud service such as OneDrive, exclude `.venv/`
+from syncing if the service allows it, or keep the clone outside the synced folder.
 
 ## Project structure
 
 ```
 Project/
 ├── README.md
-├── requirements.txt            Packages the dashboard needs
-├── requirements-dev.txt        Adds pytest and JupyterLab
+├── pyproject.toml              Packages the project needs
+├── uv.lock                     Exact versions, managed by uv
 ├── run.py                      Starts the dashboard
 ├── data/
 │   ├── raw/                    Ember CSV, never edited by hand

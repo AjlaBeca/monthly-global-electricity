@@ -1,0 +1,22 @@
+[project]
+name = "monthly-global-electricity"
+version = "0.1.0"
+description = "Interactive dashboard of monthly global electricity data (186.868 Visual Data Science, TU Wien)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "dash==3.4.0",
+    "plotly==6.9.0",
+    "pandas==2.3.3",
+    "pyarrow==26.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "jupyterlab",
+]
+
+[tool.uv]
+# This is an application run from the project root, not a package to install.
+package = false

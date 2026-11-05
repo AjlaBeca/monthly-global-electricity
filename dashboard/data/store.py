@@ -5,6 +5,7 @@ from functools import lru_cache
 import pandas as pd
 
 from dashboard.config import ALL_CONTINENTS, ANNUAL_PARQUET, MONTHLY_PARQUET
+from dashboard.data import preprocess
 
 
 @lru_cache(maxsize=1)
@@ -18,8 +19,9 @@ def annual() -> pd.DataFrame:
 
 
 def _read(path) -> pd.DataFrame:
+    # Processed tables are not in git, so a fresh copy builds them on first use.
     if not path.exists():
-        raise SystemExit("Processed data not found. Run: python -m dashboard.data.preprocess")
+        preprocess.main()
     return pd.read_parquet(path)
 
 
