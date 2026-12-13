@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 
 from dashboard.config import SOURCES, SOURCE_COLORS
 from dashboard.data import store
-from dashboard.theme import empty_figure
+from dashboard.theme import add_sorted_source_hover, empty_figure
 from dashboard.views.base import Filters, View
 
 
@@ -18,15 +18,18 @@ def render(filters: Filters) -> go.Figure:
         return empty_figure(f"{filters.country} has no complete year in this range. Widen the year range.")
 
     figure = go.Figure()
-    for source in [s for s in SOURCES if s in profile.columns and profile[s].sum() > 0]:
+    shown = [s for s in SOURCES if s in profile.columns and profile[s].sum() > 0]
+    months = [calendar.month_abbr[month] for month in profile.index]
+    for source in shown:
         figure.add_scatter(
-            x=[calendar.month_abbr[month] for month in profile.index],
+            x=months,
             y=profile[source],
             name=source,
             mode="lines",
             line=dict(color=SOURCE_COLORS[source], width=2),
-            hovertemplate="%{y:.2f} TWh",
+            hoverinfo="skip",
         )
+    add_sorted_source_hover(figure, months, profile[shown], y=profile[shown].max(axis=1))
     figure.update_layout(hovermode="x unified", dragmode=False)
     figure.update_xaxes(showgrid=False, fixedrange=True)
     figure.update_yaxes(title_text="Average TWh", rangemode="tozero", fixedrange=True)

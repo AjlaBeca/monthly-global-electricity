@@ -1,9 +1,10 @@
 """Plotly styling shared by every chart."""
 
+import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
 
-from dashboard.config import FONT_FAMILY, HAIRLINE, INK, INK_MUTED, SURFACE
+from dashboard.config import FONT_FAMILY, HAIRLINE, INK, INK_MUTED, SOURCE_COLORS, SURFACE
 
 _AXIS = dict(
     gridcolor=HAIRLINE,
@@ -50,3 +51,34 @@ def empty_figure(message: str) -> go.Figure:
         font=dict(size=14, color=INK_MUTED),
     )
     return figure
+
+
+def add_sorted_source_hover(figure: go.Figure, x, by_source: pd.DataFrame, y) -> None:
+    """Unified-hover breakdown by source, largest first, with each source's share of the row.
+
+    Plotly's unified hover lists traces in a fixed order, so the chart's own traces should set
+    hoverinfo="skip" and this invisible trace carries the pre-sorted text instead.
+    """
+    totals = by_source.sum(axis=1)
+    text = [_source_lines(row, total) for (_, row), total in zip(by_source.iterrows(), totals)]
+    figure.add_scatter(
+        x=x,
+        y=y,
+        mode="lines",
+        line=dict(color="rgba(0,0,0,0)", width=0),
+        showlegend=False,
+        name="",
+        text=text,
+        hovertemplate="%{text}<extra></extra>",
+    )
+
+
+def _source_lines(row: pd.Series, total: float) -> str:
+    lines = []
+    for source, twh in row.sort_values(ascending=False).items():
+        if not round(twh, 2) > 0:
+            continue
+        share = twh / total * 100 if total > 0 else 0
+        swatch = f"<span style='color:{SOURCE_COLORS[source]}'>■</span>"
+        lines.append(f"{swatch} {source}: <b>{twh:.2f} TWh</b> ({share:.1f}%)")
+    return "<br>".join(lines)
