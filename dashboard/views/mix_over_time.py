@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 
 from dashboard.config import INK_MUTED, PARTIAL_YEAR_SHADE, SOURCES, SOURCE_COLORS
 from dashboard.data import store
-from dashboard.theme import empty_figure
+from dashboard.theme import add_sorted_source_hover, empty_figure
 from dashboard.views.base import Filters, View
 
 
@@ -19,7 +19,6 @@ def render(filters: Filters) -> go.Figure:
     figure = go.Figure()
     _shade_partial_year(figure, mix)
     shown = [s for s in SOURCES if s in mix.columns and mix[s].sum() > 0]
-    total = mix[shown].sum(axis=1).replace(0, float("nan"))
     for source in shown:
         figure.add_scatter(
             x=mix.index,
@@ -31,18 +30,7 @@ def render(filters: Filters) -> go.Figure:
             fillcolor=SOURCE_COLORS[source],
             hoverinfo="skip",
         )
-    # Plotly's unified hover lists traces in a fixed order, so one invisible trace carries the
-    # month's breakdown, pre-sorted largest first.
-    figure.add_scatter(
-        x=mix.index,
-        y=total.fillna(0),
-        mode="lines",
-        line=dict(color="rgba(0,0,0,0)", width=0),
-        showlegend=False,
-        name="",
-        text=[_hover_lines(mix.loc[month, shown], total.loc[month]) for month in mix.index],
-        hovertemplate="%{text}<extra></extra>",
-    )
+    add_sorted_source_hover(figure, mix.index, mix[shown], y=mix[shown].sum(axis=1))
     figure.update_layout(
         hovermode="x unified",
         dragmode="zoom",
@@ -51,17 +39,6 @@ def render(filters: Filters) -> go.Figure:
     figure.update_xaxes(showgrid=False, hoverformat="%B %Y")
     figure.update_yaxes(title_text="TWh per month", rangemode="tozero")
     return figure
-
-
-def _hover_lines(month: pd.Series, total: float) -> str:
-    lines = []
-    for source, twh in month.sort_values(ascending=False).items():
-        if twh <= 0:
-            continue
-        share = twh / total * 100 if pd.notna(total) else 0
-        swatch = f"<span style='color:{SOURCE_COLORS[source]}'>■</span>"
-        lines.append(f"{swatch} {source}: <b>{twh:.2f} TWh</b> ({share:.1f}%)")
-    return "<br>".join(lines)
 
 
 def _shade_partial_year(figure: go.Figure, mix: pd.DataFrame) -> None:
