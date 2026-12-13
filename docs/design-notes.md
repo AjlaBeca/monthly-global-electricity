@@ -2,17 +2,18 @@
 
 ## Direction
 
-The page borrows the pale green enamel of power-station control panels, with each chart mounted on it
-like a recorder. The headline sentence carries the personality, and everything else stays quiet. Selection
-is shown in dark ink, not an accent colour, so it never competes with the source colours.
+White cards with rounded corners group the filters and charts on a pale blue-gray page. The selected
+country uses dark ink in the ranking and scatter plot. Blue accents mark interactive controls.
+Page, card and control styles live in `dashboard/assets/style.css`. Chart colours live in
+`dashboard/config.py`.
 
 | Token | Value | Use |
 |---|---|---|
-| Enamel | `#CFDAD3` | Page |
-| Enamel deep | `#B7C6BD` | Panel edges, slider rail |
-| Surface | `#F8FAF7` | Charts |
-| Ink | `#17313A` | Text, selected country |
-| Neutral bar | `#9DB0A6` | Unselected ranking bars |
+| Page | `#F2F5F9` | Page background |
+| Surface | `#FFFFFF` | Cards and charts |
+| Border | `#DCE4ED` | Card edges |
+| Ink | `#192B40` | Text, selected country |
+| Neutral bar | `#9AADC3` | Unselected ranking bars |
 
 Type: Barlow throughout, with Barlow Semi Condensed for the headline. Fonts load from Google Fonts, so
 without a connection the page falls back to Helvetica or Arial. To demo offline, save the font files in
@@ -36,8 +37,8 @@ panels stack.
 
 ## Colour
 
-Colours live in `dashboard/config.py`. These results come from the dataviz palette validator on the
-`#F8FAF7` surface, in light mode. Re-run it after editing a palette.
+These results come from the original palette check on the previous `#F8FAF7` chart background.
+The source and continent colours still use the same hex values.
 
 | Palette | Test | Worst colour-blind ΔE | Worst normal-vision ΔE | Result |
 |---|---|---|---|---|

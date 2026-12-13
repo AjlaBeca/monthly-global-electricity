@@ -1,74 +1,42 @@
 # Monthly Global Electricity
 
-Interactive dashboard for 186.868 Visual Data Science (2026W), by Ajla Beca and Francisco García Barrada.
-It shows how electricity mixes are changing, which countries lead the transition, how renewables relate
-to emissions, and how generation varies during the year. Data: [Ember Monthly Electricity Data](https://ember-energy.org/data/monthly-electricity-data/).
+An interactive dashboard for TU Wien's Visual Data Science course, by Ajla Beca
+and Francisco García Barrada. It shows how countries generate electricity and
+how their renewable share and emissions intensity compare.
 
-## Run it
+<a href="docs/screenshots/dashboard-overview.png"><img src="docs/screenshots/dashboard-overview.png" width="700" alt="Monthly Global Electricity dashboard with Austria selected"></a>
 
-Requires [uv](https://docs.astral.sh/uv/). From the project folder, in any terminal:
+## What the dashboard shows
 
-```bash
+- How a country's monthly electricity mix has changed since 2019.
+- How countries rank by renewable share or emissions intensity.
+- How renewable share and emissions intensity relate across countries.
+- How generation from each source varies by month of the year.
+
+You can filter by country, continent, year, and electricity source. Clicking a country
+in the ranking or scatter plot updates the country charts.
+
+The dashboard uses [Ember Monthly Electricity Data](https://ember-energy.org/data/monthly-electricity-data/).
+Pandas prepares the data, Plotly draws the charts, and Dash connects the filters and views.
+The [data notes](docs/data-notes.md) explain the calculations and how we handle incomplete years.
+
+## Run locally
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run this from
+the project folder:
+
+~~~powershell
 uv run run.py
-```
+~~~
 
-Then open http://127.0.0.1:8050, and press Ctrl+C in the terminal to stop it. The first run installs
-Python 3.11 if needed, creates `.venv/` with the exact versions in `uv.lock`, and builds the processed
-data.
+Open [localhost:8050](http://127.0.0.1:8050) in your browser.
 
-Add `--debug` to reload on code changes. Run the data checks with `uv run pytest`, and add a package with
-`uv add <package>`. If the project folder syncs through a cloud service such as OneDrive, exclude `.venv/`
-from syncing if the service allows it, or keep the clone outside the synced folder.
+## Build for Windows
 
-## Project structure
+From the same folder on Windows, run:
 
-```
-Project/
-├── README.md
-├── pyproject.toml              Packages the project needs
-├── uv.lock                     Exact versions, managed by uv
-├── run.py                      Starts the dashboard
-├── data/
-│   ├── raw/                    Ember CSV, never edited by hand
-│   └── processed/              Generated tables (not in git)
-├── dashboard/
-│   ├── app.py                  Creates the Dash app
-│   ├── config.py               Paths, scope, colours, metrics
-│   ├── theme.py                Shared Plotly styling
-│   ├── layout.py               Headline, filters, board
-│   ├── callbacks.py            Filters and linking between views
-│   ├── data/
-│   │   ├── preprocess.py       Raw CSV to processed tables
-│   │   └── store.py            Queries that views call
-│   ├── views/
-│   │   ├── __init__.py         List of views on the board
-│   │   ├── base.py             The View and Filters contract
-│   │   ├── _example_view.py    Copy this to add a chart
-│   │   ├── ranking.py          V2, RQ2
-│   │   ├── mix_over_time.py    V1, RQ1
-│   │   ├── renewables_vs_intensity.py  V3, RQ3
-│   │   └── seasonality.py      V4, RQ4
-│   └── assets/                 CSS and browser scripts, loaded automatically
-├── docs/
-│   ├── data-notes.md           Data quirks and how they are handled
-│   └── design-notes.md         Layout and colour decisions
-├── notebooks/                  Exploration, not used by the app
-└── tests/                      Checks on the preprocessing rules
-```
+~~~powershell
+uv run --locked --no-dev --with pyinstaller==6.22.3 python build_exe.py
+~~~
 
-## Add a visualization
-
-1. Copy `dashboard/views/_example_view.py` to a new file, such as `views/yoy_change.py`.
-2. Write its `render` function. It receives the current filters and returns a Plotly figure.
-3. Import the module in `dashboard/views/__init__.py` and add its `VIEW` to `VIEWS`.
-
-The panel, its filters and its title are wired automatically. To make clicks select a country, set
-`selects_country=True` and put the country name first in the point's `customdata`.
-
-New charts use `slot="auto"`, which adds a full-width row below the first screen. To fit one on the first
-screen, add a slot in `dashboard/assets/style.css`.
-
-## Add a filter
-
-Add the control in `layout.py`, its value to `Filters` in `views/base.py`, and its input to `FILTER_INPUTS`
-and `_filters` in `callbacks.py`, in the same position.
+Double-click the generated executable in the project folder to open the dashboard.
