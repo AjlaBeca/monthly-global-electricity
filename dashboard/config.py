@@ -67,10 +67,10 @@ METRICS = {
 DEFAULT_METRIC = "renewable_share"
 
 # Interface colours. Keep in sync with :root in assets/style.css.
-SURFACE = "#F8FAF7"
-INK = "#17313A"
-INK_MUTED = "#4C636B"
-HAIRLINE = "#DDE4DE"
-BAR_NEUTRAL = "#9DB0A6"
-PARTIAL_YEAR_SHADE = "#E9EEEA"
+SURFACE = "#FFFFFF"
+INK = "#192B40"
+INK_MUTED = "#52657A"
+HAIRLINE = "#E1E8F0"
+BAR_NEUTRAL = "#9AADC3"
+PARTIAL_YEAR_SHADE = "#EDF2F8"
 FONT_FAMILY = "Barlow, 'Helvetica Neue', Arial, sans-serif"

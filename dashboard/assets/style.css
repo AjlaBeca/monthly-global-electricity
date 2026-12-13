@@ -1,16 +1,16 @@
-/* Direction: the pale green enamel of power-station control panels, with each
-   chart mounted on it like a recorder. See docs/design-notes.md. */
-
 :root {
-  --enamel: #cfdad3;
-  --enamel-deep: #b7c6bd;
-  --surface: #f8faf7;
-  --ink: #17313a;
-  --ink-muted: #3f555d;
-  --hairline: #dde4de;
+  --page: #f2f5f9;
+  --surface: #fff;
+  --ink: #192b40;
+  --ink-muted: #52657a;
+  --accent: #2e5e91;
+  --border: #dce4ed;
+  --control-border: #b8c6d6;
+  --tint: #eaf0f7;
+  --radius: 14px;
   --font: Barlow, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Barlow Semi Condensed", Barlow, "Arial Narrow", Arial, sans-serif;
-  --gutter: 8px;
+  --gutter: 12px;
 }
 
 * {
@@ -20,7 +20,7 @@
 html,
 body {
   margin: 0;
-  background: var(--enamel);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font);
   font-size: 15px;
@@ -31,7 +31,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 14px 16px 16px;
+  padding: 16px clamp(14px, 1.5vw, 26px) 18px;
 }
 
 /* Masthead */
@@ -44,20 +44,26 @@ body {
 
 .project-name {
   margin: 0;
+  color: var(--accent);
   font-weight: 600;
 }
 
 .credit {
   color: var(--ink-muted);
+  text-underline-offset: 3px;
+}
+
+.credit:hover {
+  color: var(--accent);
 }
 
 .headline {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-display);
   font-size: clamp(23px, 2.3vw, 34px);
   font-weight: 500;
   line-height: 1.12;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -70,8 +76,10 @@ body {
 /* Filters */
 .controls {
   margin-top: 10px;
-  padding-top: 10px;
-  border-top: 2px solid var(--ink);
+  padding: 9px 12px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .filter-row {
@@ -108,23 +116,29 @@ body {
 
 .field .Select-control,
 .field .dash-dropdown {
-  border-color: var(--enamel-deep);
-  border-radius: 2px;
+  border-color: var(--control-border);
+  border-radius: 8px;
   background: var(--surface);
 }
 
+.field .dash-dropdown:focus-within,
+.field .is-focused > .Select-control {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .field .rc-slider-track {
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .field .rc-slider-rail {
-  background: var(--enamel-deep);
+  background: var(--tint);
 }
 
 .field .rc-slider-handle,
 .field .rc-slider-handle:hover,
 .field .rc-slider-handle:active {
-  border-color: var(--ink);
+  border-color: var(--accent);
   background: var(--surface);
   opacity: 1;
 }
@@ -139,7 +153,7 @@ body {
 .source-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 6px;
+  gap: 4px;
   margin-top: 8px;
 }
 
@@ -147,15 +161,15 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  padding: 0 6px;
-  border-radius: 2px;
+  padding: 0 8px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
 }
 
 .source-legend label:hover {
-  background: var(--enamel-deep);
+  background: var(--tint);
 }
 
 /* The native checkbox stays in the page for keyboard and screen-reader use. */
@@ -210,7 +224,10 @@ body {
   min-width: 0;
   min-height: 0;
   background: var(--surface);
-  border-top: 3px solid var(--enamel-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgb(25 43 64 / 5%);
+  overflow: hidden;
 }
 
 .slot-rail {
@@ -241,7 +258,7 @@ body {
 
 .panel-title {
   margin: 0;
-  padding: 8px 12px 2px;
+  padding: 9px 12px 2px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.25;
@@ -255,7 +272,8 @@ body {
 
 .panel-body-scroll {
   overflow-y: auto;
-  scrollbar-color: var(--enamel-deep) transparent;
+  scrollbar-color: var(--control-border) transparent;
+  scrollbar-width: thin;
 }
 
 .chart-fill {
